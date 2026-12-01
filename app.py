@@ -1,4 +1,6 @@
 import random
+import msvcrt
+import os
 
 nombre = input("Escribe tu nombre: ")
 puntos = 0
@@ -35,6 +37,8 @@ PIEZAS = {
     ]
 }
 
+def limpiar_pantalla() :
+    os.system("cls")
 
 def crear_tablero() :
 
@@ -161,14 +165,18 @@ def fijar_pieza(tablero, forma, fila, columna) :
 tablero = crear_tablero()
 pieza = elegir_pieza()
 fila = 0
-columna = 5
-
+columna = 4
+tecla = ""
 
 while True :
 
+    limpiar_pantalla()
     dibujar_tablero(tablero_con_pieza(tablero, pieza, fila, columna))
+    print("Mueva la pieza: a, s, d. Rote la pieza con w o si desea salir q: ")
+    tecla = msvcrt.getch().decode("utf-8", errors="ignore").lower()
 
-    tecla = input("Mueva la pieza: a, s, d. Rote la pieza con w o si desea salir q: ").lower()
+    if msvcrt.kbhit() :
+        tecla = msvcrt.getch().decode("utf-8", errors="ignore").lower()
 
     if tecla == "q" :
         print("Gracias por jugar")
@@ -185,10 +193,13 @@ while True :
             fila = 0
             columna = 4
 
-    if tecla == "w" :
+    elif tecla == "w" :
         rotada = rotar(pieza)
 
         if es_valida(tablero, rotada, fila, columna) :
             pieza = rotada
+
+    else :
+        print("tecla no valida")
 
 
