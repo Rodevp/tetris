@@ -85,8 +85,26 @@ def dibujar_pieza(forma) :
         print(linea)
 
 
+def tablero_con_pieza(tablero, forma, fila, columna) :
+    copia = []
+
+    for tc in tablero :
+        copia.append(tc[:]) #aprendido: hacemos copias de una lista con un slice [:] de forma completa.
+
+    for f in range(len(forma)) :
+
+        for c in range(len(forma[f])) :
+
+            if forma[f][c] == 1 :
+                copia[fila + f][columna + c] = 1
+
+
+    return copia
+
+
 tablero = crear_tablero()
 pieza = elegir_pieza()
+fila = 0
+columna = 3
 
-dibujar_tablero(tablero)
-dibujar_pieza(pieza)
+dibujar_tablero(tablero_con_pieza(tablero, pieza, fila, columna))
