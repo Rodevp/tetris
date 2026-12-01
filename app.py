@@ -113,9 +113,43 @@ def mover_pieza(fila, columna, tecla) :
     return fila, columna
 
 
+def rotar(forma) :
+    nueva = []
+
+    for j in range(len(forma[0])) :
+        nueva_fila = []
+        for i in range(len(forma) - 1, -1, -1) : # rotar una matriz, formula. 
+            nueva_fila.append(forma[i][j])
+
+        nueva.append(nueva_fila)
+
+    return nueva
+
 tablero = crear_tablero()
 pieza = elegir_pieza()
+fila = 0
+columna = 5
 
-fila, columna = mover_pieza(0, 5, "a")
 
-dibujar_tablero(tablero_con_pieza(tablero, pieza, fila, columna))
+while True :
+
+    dibujar_tablero(tablero_con_pieza(tablero, pieza, fila, columna))
+
+    tecla = input("Mueva la pieza: a, s, d. Rote la pieza con w o si desea salir q: ").lower()
+
+    if tecla.lower() == "q" :
+        print("Gracias por jugar")
+        break
+
+    if tecla == "a" :
+        fila, columna = mover_pieza(fila, columna, "a")
+
+    if tecla == "s" :
+        fila, columna = mover_pieza(fila, columna, "s")
+
+    if tecla == "d" :
+        fila, columna = mover_pieza(fila, columna, "d")
+
+    if tecla == "w" :
+        pieza = rotar(pieza)
+
