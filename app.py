@@ -12,11 +12,11 @@ ALTO = 20
 PIEZAS = {
     "I": [[1,1,1,1]],
     "O": [[1,1],
-         [1,1]],
+            [1,1]],
     "T": [
         [0,1,0],
         [1,1,1]
-    ],
+               ],
     "Z": [
         [1,1,0],
         [0,1,1]
@@ -34,44 +34,59 @@ PIEZAS = {
         [1,1,0]
     ]
 }
-tablero = []
-
-nombre_pieza = random.choice(list(PIEZAS.keys()))
-forma = PIEZAS[nombre_pieza]
 
 
-for fila in forma :
-    linea = ""
+def crear_tablero() :
 
-    for celda in fila :
-        if celda == 1 :
-            linea += "# "
-        else :
-            linea += "  "
+    tablero = []
 
-    print(linea)
+    for _ in range(ALTO) :
+        tablero.append([0] * ANCHO)
+
+    return tablero
 
 
-for fila in range(ALTO) :
-    tablero.append([0] * ANCHO)
+def dibujar_tablero(tablero) :
 
-tablero[19][1] = 1
-tablero[19][2] = 1
-
-
-for index, fila in enumerate(tablero) :
+    for _, fila in enumerate(tablero) :
     
-    linea = "|"
+        linea = "|"
         
-    for celda in fila:
+        for celda in fila:
 
-        if celda == 2 :
-            linea += "| "
-        elif celda == 1 :
-            linea +="# "
-        else :
-            linea += ". "
+            if celda == 2 :
+                linea += "| "
+            elif celda == 1 :
+                linea +="# "
+            else :
+                linea += ". "
 
-    linea += "|"
+        linea += "|"
 
-    print(linea)
+        print(linea)
+
+
+def elegir_pieza() :
+    nombre_pieza = random.choice(list(PIEZAS.keys()))
+    return PIEZAS[nombre_pieza]
+
+
+def dibujar_pieza(forma) :
+
+    for fila in forma :
+        linea = ""
+
+        for celda in fila :
+            if celda == 1 :
+                linea += "# "
+            else :
+                linea += "  "
+
+        print(linea)
+
+
+tablero = crear_tablero()
+pieza = elegir_pieza()
+
+dibujar_tablero(tablero)
+dibujar_pieza(pieza)
