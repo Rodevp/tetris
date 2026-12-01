@@ -188,7 +188,7 @@ while True :
     if tecla == "w" :
         rotada = rotar(pieza)
 
-        if es_valida(tablero, rotada, nueva_fila, nueva_columna) :
+        if es_valida(tablero, rotada, fila, columna) :
             pieza = rotada
 
 
