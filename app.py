@@ -175,9 +175,6 @@ while True :
     print("Mueva la pieza: a, s, d. Rote la pieza con w o si desea salir q: ")
     tecla = msvcrt.getch().decode("utf-8", errors="ignore").lower()
 
-    if msvcrt.kbhit() :
-        tecla = msvcrt.getch().decode("utf-8", errors="ignore").lower()
-
     if tecla == "q" :
         print("Gracias por jugar")
         break
@@ -200,6 +197,6 @@ while True :
             pieza = rotada
 
     else :
-        print("tecla no valida")
+        pass
 
 
