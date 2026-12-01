@@ -125,6 +125,39 @@ def rotar(forma) :
 
     return nueva
 
+
+def es_valida(tablero, forma, fila, columna) :
+
+    for i in range(len(forma)) :
+
+        for j in range(len(forma[i])) :
+
+            if forma[i][j] == 1 :
+
+                f = fila + i
+                c = columna + j
+
+                if c < 0 or c >= ANCHO :
+                    return False
+
+                if f >= ALTO :
+                    return False
+
+                if tablero[f][c] == 1 :
+                    return False
+
+    return True
+
+
+def fijar_pieza(tablero, forma, fila, columna) :
+
+    for i in range(len(forma)) :
+        for j in range(len(forma[i])) :
+            if forma[i][j] == 1 :
+                tablero[fila + i][columna + j] = 1
+
+
+
 tablero = crear_tablero()
 pieza = elegir_pieza()
 fila = 0
@@ -137,19 +170,25 @@ while True :
 
     tecla = input("Mueva la pieza: a, s, d. Rote la pieza con w o si desea salir q: ").lower()
 
-    if tecla.lower() == "q" :
+    if tecla == "q" :
         print("Gracias por jugar")
         break
 
-    if tecla == "a" :
-        fila, columna = mover_pieza(fila, columna, "a")
+    elif tecla in ("a", "s", "d") :
+        nueva_fila, nueva_columna = mover_pieza(fila, columna, tecla)
 
-    if tecla == "s" :
-        fila, columna = mover_pieza(fila, columna, "s")
-
-    if tecla == "d" :
-        fila, columna = mover_pieza(fila, columna, "d")
+        if es_valida(tablero, pieza, nueva_fila, nueva_columna) :
+            fila, columna = nueva_fila, nueva_columna
+        elif tecla == "s" :
+            fijar_pieza(tablero, pieza, fila, columna)
+            pieza = elegir_pieza()
+            fila = 0
+            columna = 4
 
     if tecla == "w" :
-        pieza = rotar(pieza)
+        rotada = rotar(pieza)
+
+        if es_valida(tablero, rotada, nueva_fila, nueva_columna) :
+            pieza = rotada
+
 
