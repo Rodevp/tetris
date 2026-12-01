@@ -102,9 +102,20 @@ def tablero_con_pieza(tablero, forma, fila, columna) :
     return copia
 
 
+def mover_pieza(fila, columna, tecla) :
+    if tecla == "a" :
+        columna -= 1
+    elif tecla == "d" :
+        columna += 1
+    elif tecla == "s" :
+        fila += 1
+
+    return fila, columna
+
+
 tablero = crear_tablero()
 pieza = elegir_pieza()
-fila = 0
-columna = 3
+
+fila, columna = mover_pieza(0, 5, "a")
 
 dibujar_tablero(tablero_con_pieza(tablero, pieza, fila, columna))
